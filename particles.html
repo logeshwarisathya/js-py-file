@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Particles Background</title>
+
+<!-- PARTICLES LIB -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b2e;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+/* PARTICLES */
+#particles-js {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* TEXT CONTENT */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.content span {
+  color: #ff9ffc;
+}
+
+.content h1 {
+  font-size: 3rem;
+}
+
+.content h2 {
+  margin-top: 10px;
+}
+
+.content h3 {
+  margin-top: 6px;
+  font-weight: normal;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="particles-js"></div>
+
+  <div class="content">
+    <h1>Hi 👋</h1>
+    <h2>This is <span>Logeshwari Sathya</span></h2>
+    <h3>Python Full-Stack Developer</h3>
+  </div>
+
+</div>
+
+<script>
+/* PARTICLES CONFIG */
+particlesJS("particles-js", {
+  particles: {
+    number: {
+      value: 120,
+      density: { enable: true, value_area: 800 }
+    },
+    color: { value: "#ffffff" },
+    shape: { type: "circle" },
+    opacity: { value: 0.6 },
+    size: { value: 3 },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#ffffff",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 3,
+      random: true,
+      out_mode: "out"
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: { enable: true, mode: "repulse" },
+      onclick: { enable: true, mode: "push" },
+      resize: true
+    },
+    modes: {
+      repulse: { distance: 200, duration: 0.4 },
+      push: { particles_nb: 4 }
+    }
+  },
+  retina_detect: true
+});
+</script>
+
+</body>
+</html>

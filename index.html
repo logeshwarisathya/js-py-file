@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fbeea6;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================= BACKGROUND FLOATING HEARTS ================= */
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-heart {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(110vh); }
+  to   { transform: translateY(-10vh); }
+}
+
+/* ================= PUMPING RED HEARTS ================= */
+.red-heart {
+  font-size: 26px;
+  margin: 0 8px;
+  display: inline-block;
+  animation: pump 1.3s ease-in-out infinite;
+}
+
+@keyframes pump {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  transition: opacity 0.6s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= TEXT ================= */
+#typingText {
+  font-size: clamp(32px, 6vw, 46px);
+  color: #b356d6;
+  margin-bottom: 20px;
+}
+
+/* ================= BUTTON ================= */
+button {
+  padding: 14px 36px;
+  border: none;
+  border-radius: 30px;
+  background: #b356d6;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+button.show {
+  opacity: 1;
+}
+
+/* ================= GALLERY (FIXED 2x2) ================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ALWAYS 2 COLUMNS */
+  gap: 16px;
+  width: 90%;
+  max-width: 400px;
+  margin-bottom: 20px;
+  z-index: 3;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 1 / 1; /* keeps rows equal */
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* White heart bottom-right */
+.white-heart {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 20px;
+  color: white;
+  text-shadow: 0 0 4px rgba(0,0,0,0.6);
+}
+
+/* Hover caption */
+.caption {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover .caption {
+  opacity: 1;
+}
+
+/* ================= MESSAGE BOX ================= */
+.message-box {
+  padding: 30px;
+  width: 90%;
+  max-width: 650px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 20px;
+  color: #5a2a7a;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 20px;
+  z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- Background Music (replace URL if needed) -->
+<audio id="bgMusic" autoplay muted loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+
+<!-- BACKGROUND HEARTS -->
+<div class="bg-hearts" id="bgHearts"></div>
+
+
+
+<!-- SECTION 1 -->
+<div class="section" id="section1">
+  <div id="typingText"></div>
+
+  <p style="color:#ff4d6d;">
+    This day is all about celebrating you and the joy you bring into my life 💜
+  </p>
+
+  <button id="openBtn" onclick="showGallery()">Open 💕</button>
+
+  <div style="margin-top:20px;">
+    <span class="red-heart">❤️</span>
+    <span class="red-heart">❤️</span>
+    <span class="red-heart">❤️</span>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section hidden" id="section2">
+  <h2 style="color:#b356d6;margin-bottom:20px;">Memories 📸</h2>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2">
+      <span class="white-heart">🤍</span>
+      <div class="caption">Beautiful Moment 💕</div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac">
+      <span class="white-heart">🤍</span>
+      <div class="caption">Pure Happiness ✨</div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+      <span class="white-heart">🤍</span>
+      <div class="caption">Forever Smile 💖</div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+      <span class="white-heart">🤍</span>
+      <div class="caption">Love & Joy 💜</div>
+    </div>
+  </div>
+
+  <button class="show" onclick="showMessage()">Show Message 💌</button>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section hidden" id="section3">
+  <div class="message-box">
+    Happy Birthday, POOJA CHITHI 💜<br><br>
+    You are my comfort, my strength, and my happiness on the hardest days.
+    Life feels warmer and brighter with you in it.<br><br>
+    Happy Birthday once again 💜✨
+  </div>
+
+  <div style="margin-top:20px;">
+    <span class="red-heart">❤️</span>
+    <span class="red-heart">❤️</span>
+    <span class="red-heart">❤️</span>
+  </div>
+</div>
+
+<script>
+    
+const text = "Happy Birthday BABY";
+let i = 0;
+const typing = document.getElementById("typingText");
+const btn = document.getElementById("openBtn");
+
+function typeText() {
+  if (i < text.length) {
+    typing.textContent += text[i++];
+    setTimeout(typeText, 120);
+  } else {
+    btn.classList.add("show");
+  }
+}
+typeText();
+
+const bg = document.getElementById("bgHearts");
+
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "bg-heart";
+  h.innerHTML = "💜";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = 5 + Math.random() * 4 + "s";
+  bg.appendChild(h);
+  setTimeout(() => h.remove(), 9000);
+}, 600);
+
+function showGallery() {
+  section1.classList.add("hidden");
+  section2.classList.remove("hidden");
+}
+
+function showMessage() {
+  section2.classList.add("hidden");
+  section3.classList.remove("hidden");
+}
+
+//music
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", () => {
+  music.muted = false;
+  music.volume = 0.5;   // optional soft volume
+  music.play();
+}, { once: true });
+
+
+</script>
+
+</body>
+</html>
